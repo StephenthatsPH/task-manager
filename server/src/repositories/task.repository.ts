@@ -6,6 +6,14 @@ type TaskRow = Omit<Task, "createdAt" | "updatedAt"> & {
     updatedAt: Date;
 };
 
+function mapTaskRow(row: TaskRow): Task {
+    return {
+        ...row,
+        createdAt: row.createdAt.toISOString(),
+        updatedAt: row.updatedAt.toISOString(),
+    };
+};
+
 export async function getAllTasks(): Promise<Task[]> {
     const result = await pool.query<TaskRow>(`
         SELECT
@@ -20,9 +28,5 @@ export async function getAllTasks(): Promise<Task[]> {
         ORDER BY id ASC
     `);
 
-    return result.rows.map((row) => ({
-        ...row,
-        createdAt: row.createdAt.toISOString(),
-        updatedAt: row.updatedAt.toISOString(),
-    }));
+    return result.rows.map(mapTaskRow);
 }
