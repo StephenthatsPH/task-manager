@@ -22,6 +22,10 @@ This project also serves as a practical full-stack development refresher, emphas
 - Database connection pooling
 - Environment-based configuration
 - API and database health endpoints
+- Retrieve all tasks through the REST API
+- Convert database timestamps to ISO-formatted strings
+- Map database column names to camelCase API properties
+- Handle task retrieval errors
 
 ### Planned
 
@@ -81,19 +85,28 @@ The route, controller, and repository layers are currently being implemented.
 
 ```text
 task-manager/
-├── client/                  # React frontend
+├── client/                          # React frontend
 ├── database/
-│   └── schema.sql           # Database schema
+│   └── schema.sql                   # Database schema
 ├── server/
 │   ├── src/
-│   │   ├── config/          # Database configuration
-│   │   ├── types/           # TypeScript data models
-│   │   └── index.ts         # Express entry point
-│   ├── .env.example         # Environment template
-│   ├── package.json
-│   └── tsconfig.json
-├── .gitignore
-└── README.md
+│   │   ├── config/
+│   │   │   └── database.ts          # PostgreSQL connection pool
+│   │   ├── controllers/
+│   │   │   └── task.controller.ts   # Request and response handling
+│   │   ├── repositories/
+│   │   │   └── task.repository.ts   # Database queries
+│   │   ├── routes/
+│   │   │   └── task.routes.ts       # Task API endpoints
+│   │   ├── types/
+│   │   │   └── task.ts              # TypeScript data models
+│   │   └── index.ts                 # Express entry point
+│   ├── .env.example                 # Environment template
+│   ├── package.json                 # Backend dependencies and scripts
+│   ├── package-lock.json            # Backend dependency lock file
+│   └── tsconfig.json                # TypeScript configuration
+├── .gitignore                       # Git exclusion rules
+└── README.md                        # Project documentation
 ```
 
 ## Getting Started
@@ -228,15 +241,15 @@ http://localhost:5173
 
 ### Task Endpoints
 
-The following endpoints are planned and currently under development.
+The following table tracks the implementation status of the task API.
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | /api/tasks | Retrieve all tasks |
-| GET | /api/tasks/:id | Retrieve a specific task |
-| POST | /api/tasks | Create a task |
-| PATCH | /api/tasks/:id | Update a task |
-| DELETE | /api/tasks/:id | Delete a task |
+| Method | Endpoint | Description | Status |
+| --- | --- | --- | --- |
+| GET | /api/tasks | Retrieve all tasks | Implemented |
+| GET | /api/tasks/:id | Retrieve a specific task | Planned |
+| POST | /api/tasks | Create a task | Planned |
+| PATCH | /api/tasks/:id | Update a task | Planned |
+| DELETE | /api/tasks/:id | Delete a task | Planned |
 
 ## Database Design
 

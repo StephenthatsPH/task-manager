@@ -1,5 +1,6 @@
 import express from "express";
 import { pool } from "./config/database.ts";
+import taskRoutes from "./routes/task.routes.ts";
 
 const app = express();
 const PORT = Number(process.env.PORT ?? 3000);
@@ -30,6 +31,8 @@ app.get("/api/health/db", async (_req, res) => {
     });
   }
 });
+
+app.use("/api/tasks", taskRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
