@@ -30,3 +30,28 @@ export async function getAllTasks(): Promise<Task[]> {
 
     return result.rows.map(mapTaskRow);
 }
+
+export async function getTaskById(
+    id: number
+): Promise<Task | null> {
+    const result = await pool.query<TaskRow>(`
+        SELECT
+            id,
+            title,
+            description,
+            priority,
+            completed,
+            created_at AS "createdAt",
+            updated_at AS "updatedAt"
+        FROM tasks
+        WHERE id = $1`,
+        [id]
+    )
+
+    if (result.rows.length === 0) {
+        return null;
+    }
+
+    return mapTaskRow(result.rows[0]);
+
+}
